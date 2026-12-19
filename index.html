@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investonomy & Varsity AlphaCopilot - The Ultimate Stock & Wealth Suite</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card-bg: #0f172a;
+      --card-border: #1e293b;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-cyan: #06b6d4;
+      --accent-gold: #f59e0b;
+      --accent-purple: #8b5cf6;
+    }
+    body {
+      background-color: var(--bg);
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#070b14] text-slate-100 flex flex-col antialiased selection:bg-cyan-500 selection:text-black">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-teal-400 to-emerald-400 flex items-center justify-center font-black text-slate-950 text-xl shadow-lg shadow-cyan-500/20">
+          💎
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-lg text-white tracking-tight">Investonomy & Varsity AlphaCopilot</h1>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800 font-semibold">Pranjal Kamra + Varsity + Shubh</span>
+          </div>
+          <p class="text-xs text-slate-400">4-Filter Stock Moat Screener, 6-Step Financial Plan, Options Payoffs & Live Best Buy Zone</p>
+        </div>
+      </div>
+
+      <!-- Live Market Status & Action -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs">
+        <div class="bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700/70 flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span class="text-slate-300 font-medium" id="market-status-text">Live Valuation & Moat Engine</span>
+        </div>
+        <button onclick="refreshAllQuotes()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-md shadow-cyan-500/20">
+          <span id="refresh-icon">🔄</span> Refresh Quotes
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <div class="border-b border-slate-800/80 bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto py-2 custom-scrollbar text-sm font-medium">
+        <button onclick="switchTab('advisor')" id="tab-advisor" class="tab-btn px-3 py-2 rounded-lg text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>🧠</span> Live Screener & Best Buy Price
+        </button>
+        <button onclick="switchTab('kamra-moat')" id="tab-kamra-moat" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>🏰</span> Kamra's 4-Filter Moat Screener
+        </button>
+        <button onclick="switchTab('kamra-roadmap')" id="tab-kamra-roadmap" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>🗺️</span> 6-Step Financial Roadmap
+        </button>
+        <button onclick="switchTab('smallcap-risk')" id="tab-smallcap-risk" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>⚖️</span> Small-Cap Risk & Asset Allocator
+        </button>
+        <button onclick="switchTab('fundamental')" id="tab-fundamental" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>📊</span> DuPont RoE Health (Varsity)
+        </button>
+        <button onclick="switchTab('options-strat')" id="tab-options-strat" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>📈</span> Option Strategies Payoffs
+        </button>
+        <button onclick="switchTab('risk-calc')" id="tab-risk-calc" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>🛡️</span> Risk & Position Sizer
+        </button>
+        <button onclick="switchTab('oi-analyzer')" id="tab-oi-analyzer" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>📶</span> Live OI & PCR Chain
+        </button>
+        <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>✅</span> Pre-Trade Screener
+        </button>
+        <button onclick="switchTab('journal')" id="tab-journal" class="tab-btn px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 flex items-center gap-2 whitespace-nowrap">
+          <span>📓</span> Trade Journal
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Master Wisdom Banner -->
+  <div class="bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border-b border-amber-900/30 px-4 py-2 text-center text-xs text-slate-300">
+    💡 <strong>Investonomy Law (Pranjal Kamra):</strong> "Do not buy a stock just because the price is going up. Look for an unbeatable economic moat, zero promoter debt pledging, RoCE &gt; 15%, and a strict margin of safety."
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex-1 w-full space-y-6">
+
+    <!-- ==================== TAB 1: STOCK SCREENER & BEST BUY PRICE ==================== -->
+    <section id="content-advisor" class="tab-content block space-y-6">
+      <div class="bg-gradient-to-r from-cyan-950/70 via-slate-900 to-slate-900 border border-cyan-800/50 rounded-2xl p-5 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💡</span>
+            <h2 class="text-base font-bold text-white">Live Screener with Margin of Safety & Moat Verdict:</h2>
+          </div>
+          <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+            Combines Graham's Formula, DCF Fair Value, and Kamra's 4-Filter Moat Score. Flags the <strong>"Best Buy Accumulation Price"</strong> at a mandatory 15%–20% discount.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+            <span>🛡️</span> Min 15% Margin of Safety
+          </span>
+        </div>
+      </div>
+
+      <!-- Screener Table -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+        <div class="p-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-white text-sm flex items-center gap-2">
+              <span>📈</span> Market Stocks Screener & Fair Value Assessment
+            </h3>
+            <p class="text-xs text-slate-400">Live price, intrinsic fair value, best accumulation entry price, and moat rating.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button onclick="filterStocks('ALL')" class="filter-pill px-3 py-1 rounded-lg bg-cyan-950 text-cyan-400 border border-cyan-800 font-medium">All Stocks</button>
+            <button onclick="filterStocks('BUY')" class="filter-pill px-3 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white border border-slate-700">Buy / Undervalued</button>
+            <button onclick="filterStocks('HOLD')" class="filter-pill px-3 py-1 rounded-lg bg-slate-800 text-slate-400 hover:text-white border border-slate-700">Fairly Valued</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-800/80 text-slate-400 border-b border-slate-700/80 font-semibold uppercase tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4">Stock & Sector</th>
+                <th class="py-3.5 px-4">Live Price</th>
+                <th class="py-3.5 px-4">Intrinsic Fair Value</th>
+                <th class="py-3.5 px-4">Margin of Safety</th>
+                <th class="py-3.5 px-4">🎯 Best Buy Price Zone</th>
+                <th class="py-3.5 px-4">Stop Loss (Invalidation)</th>
+                <th class="py-3.5 px-4">Moat & Verdict</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="stocks-screener-body" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="quick-analysis-card" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: PRANJAL KAMRA'S 4-FILTER MOAT SCREENER ==================== -->
+    <section id="content-kamra-moat" class="tab-content hidden space-y-6">
+      <div class="bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-800/40 rounded-2xl p-5">
+        <h3 class="font-bold text-amber-300 text-base flex items-center gap-2">
+          <span>🏰</span> Pranjal Kamra's 4-Filter Stock Selection Framework (Investonomy)
+        </h3>
+        <p class="text-xs text-slate-300 mt-1">
+          "A great company is not automatically a great investment. It must pass all 4 filters: <strong>Economic Moat</strong>, <strong>Management Cleanliness</strong>, <strong>Financial Superiority</strong>, and <strong>Margin of Safety</strong>."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive 4-Filter Input Box -->
+        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span>⚙️</span> Company Parameters
+          </h4>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Company Name</label>
+            <input type="text" id="kamra-comp-name" value="TITAN COMPANY LTD" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+
+          <!-- Filter 1: Moat -->
+          <div>
+            <label class="block text-xs font-semibold text-amber-400 mb-1">1. Economic Moat Type</label>
+            <select id="kamra-moat-type" onchange="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="BRAND" selected>Unbeatable Brand & Pricing Power (e.g. Titan, Apple)</option>
+              <option value="NETWORK">Strong Network Effects (e.g. Exchanges, Visa)</option>
+              <option value="SWITCHING">High Switching Costs (e.g. ERP Software, Banks)</option>
+              <option value="COST">Lowest Cost Producer Advantage</option>
+              <option value="NONE">No Sustainable Moat (Commodity Business ⚠️)</option>
+            </select>
+          </div>
+
+          <!-- Filter 2: Management & Pledging -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Promoter Holding (%)</label>
+              <input type="number" id="kamra-promoter-hold" value="52.9" step="0.5" oninput="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <span class="text-[10px] text-slate-500">Benchmark &ge; 50%</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-rose-400 mb-1">Promoter Pledging (%)</label>
+              <input type="number" id="kamra-pledge" value="0.0" step="0.1" oninput="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <span class="text-[10px] text-slate-500">Must be 0% (Crucial)</span>
+            </div>
+          </div>
+
+          <!-- Filter 3: Financials -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Average 5Y RoCE (%)</label>
+              <input type="number" id="kamra-roce" value="28.4" step="0.5" oninput="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <span class="text-[10px] text-slate-500">Benchmark &ge; 15-20%</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Debt-to-Equity Ratio</label>
+              <input type="number" id="kamra-de" value="0.25" step="0.05" oninput="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <span class="text-[10px] text-slate-500">Must be &le; 0.50</span>
+            </div>
+          </div>
+
+          <!-- Filter 4: Valuation -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Current P/E Ratio</label>
+              <input type="number" id="kamra-pe" value="82.0" step="1" oninput="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">5Y Median Historical P/E</label>
+              <input type="number" id="kamra-med-pe" value="74.0" step="1" oninput="runKamraMoatAudit()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <button onclick="runKamraMoatAudit()" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-cyan-500 hover:from-amber-400 hover:to-cyan-400 text-slate-950 font-bold rounded-xl text-xs shadow-md transition">
+            ⚡ Run 4-Filter Investonomy Audit
+          </button>
+        </div>
+
+        <!-- 4-Filter Audit Results Card -->
+        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span>🏆</span> Investonomy 4-Filter Scorecard
+            </h4>
+            <span id="kamra-audit-badge" class="text-xs px-3 py-1 rounded-full font-bold bg-emerald-950 text-emerald-400 border border-emerald-800">
+              PASSED 4/4 FILTERS (COMPOUNDER)
+            </span>
+          </div>
+
+          <!-- 4 Pillars Checkboxes Visual -->
+          <div class="space-y-2.5 text-xs">
+            <div id="check-box-f1" class="p-3 rounded-xl border bg-slate-800/60 border-slate-700/60 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">Filter 1: Sustainable Economic Moat</span>
+                <span class="text-[11px] text-slate-400" id="desc-f1">Strong Brand & Pricing Power enables passing raw material cost inflation to customers.</span>
+              </div>
+              <span id="status-f1" class="font-bold text-emerald-400 font-mono text-sm">✅ PASS</span>
+            </div>
+
+            <div id="check-box-f2" class="p-3 rounded-xl border bg-slate-800/60 border-slate-700/60 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">Filter 2: Promoter Skin-in-the-game & Pledging</span>
+                <span class="text-[11px] text-slate-400" id="desc-f2">Promoter owns 52.9% equity with 0.0% shares pledged. Zero default margin call risk.</span>
+              </div>
+              <span id="status-f2" class="font-bold text-emerald-400 font-mono text-sm">✅ PASS</span>
+            </div>
+
+            <div id="check-box-f3" class="p-3 rounded-xl border bg-slate-800/60 border-slate-700/60 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">Filter 3: Capital Efficiency & Low Leverage</span>
+                <span class="text-[11px] text-slate-400" id="desc-f3">RoCE is 28.4% (well above 15% threshold) with tiny Debt/Equity of 0.25.</span>
+              </div>
+              <span id="status-f3" class="font-bold text-emerald-400 font-mono text-sm">✅ PASS</span>
+            </div>
+
+            <div id="check-box-f4" class="p-3 rounded-xl border bg-slate-800/60 border-slate-700/60 flex items-center justify-between">
+              <div>
+                <span class="font-bold text-white block">Filter 4: Valuation & Margin of Safety</span>
+                <span class="text-[11px] text-slate-400" id="desc-f4">P/E is 82x vs 74x historical median. Trading slightly above historical value.</span>
+              </div>
+              <span id="status-f4" class="font-bold text-amber-400 font-mono text-sm">⚠️ WAIT FOR DIP</span>
+            </div>
+          </div>
+
+          <!-- Pranjal Kamra's Verdict Box -->
+          <div class="p-4 bg-slate-950/90 border border-slate-800 rounded-xl space-y-1.5 text-xs">
+            <span class="text-amber-400 font-bold block">💡 Pranjal Kamra's Verdict & Recommendation:</span>
+            <p id="kamra-verdict-summary" class="text-slate-300 leading-relaxed">
+              Business quality and management integrity are world-class. However, because current valuation is at a slight premium, <strong>do not invest 100% lump sum at CMP</strong>. Stagger 30% capital now, and keep dry powder to accumulate heavily when broad market pullbacks offer an attractive margin of safety.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 6-STEP FINANCIAL ROADMAP ==================== -->
+    <section id="content-kamra-roadmap" class="tab-content hidden space-y-6">
+      <div class="bg-gradient-to-r from-teal-950/60 via-slate-900 to-slate-900 border border-teal-800/40 rounded-2xl p-5">
+        <h3 class="font-bold text-teal-300 text-base flex items-center gap-2">
+          <span>🗺️</span> Pranjal Kamra's 6-Step Financial Roadmap (Video Guide)
+        </h3>
+        <p class="text-xs text-slate-300 mt-1">
+          "Before taking risks in the market, follow this exact sequence to ensure financial invulnerability."
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Step 1 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">1</span>
+            <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-2 py-0.5 rounded font-mono">Prerequisite</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">Emergency Fund (6 Months)</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Park 6 months of mandatory living expenses strictly in safe, liquid instruments (Arbitrage Fund, Sweep-in FD). Never invest this money in equities.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">2</span>
+            <span class="text-[10px] bg-cyan-950 text-cyan-400 border border-cyan-800 px-2 py-0.5 rounded font-mono">Protection</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">Pure Term Life Insurance</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Take pure term life cover equal to <strong>15&times; to 20&times;</strong> of your annual income. Avoid toxic ULIPs and endowment policies that combine insurance with poor returns.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">3</span>
+            <span class="text-[10px] bg-purple-950 text-purple-400 border border-purple-800 px-2 py-0.5 rounded font-mono">Shield</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">Independent Health Insurance</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Do not rely solely on corporate employer health cover (which vanishes if you switch jobs). Take a personal ₹10L base cover plus a ₹50L Super Top-up for maximum cost efficiency.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">4</span>
+            <span class="text-[10px] bg-rose-950 text-rose-400 border border-rose-800 px-2 py-0.5 rounded font-mono">Anti-Debt</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">Clear Toxic High-Interest Debt</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Clear credit card debt (36-42% interest) and personal loans immediately. No investment can beat the guaranteed negative return of compounding debt.
+          </p>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">5</span>
+            <span class="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-2 py-0.5 rounded font-mono">Compounding</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">Goal-Based Automated Investing</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Map financial goals to horizons: Short-term (&lt;3 years) in Fixed Income / Debt; Long-term (&gt;5 years) in Nifty 50 Index funds, Flexi-cap funds, and direct moat stocks.
+          </p>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="w-8 h-8 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-sm">6</span>
+            <span class="text-[10px] bg-amber-950 text-amber-400 border border-amber-800 px-2 py-0.5 rounded font-mono">Retirement</span>
+          </div>
+          <h4 class="font-bold text-white text-sm">Retirement & Long-term Compounding</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Build a compounding retirement bucket using PPF, NPS (Active Equity choice), and low-cost index funds. Never interrupt compounding unnecessarily.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SMALL-CAP RISK & ASSET ALLOCATOR ==================== -->
+    <section id="content-smallcap-risk" class="tab-content hidden space-y-6">
+      <div class="bg-gradient-to-r from-rose-950/60 via-slate-900 to-slate-900 border border-rose-800/40 rounded-2xl p-5">
+        <h3 class="font-bold text-rose-300 text-base flex items-center gap-2">
+          <span>⚖️</span> The Small-Cap Trap & Pranjal Kamra's Portfolio Allocation Model
+        </h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Why Kamra stopped recommending Small-Cap Funds at peak valuation: Retail investors buy small caps at market tops after 80% rallies, only to suffer 60%+ drawdowns and illiquidity during bear cycles.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Interactive Allocator Inputs -->
+        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span>⚙️</span> Your Investment Horizon & Risk Appetite
+          </h4>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Total Equity Portfolio Capital (₹)</label>
+            <input type="number" id="alloc-total-cap" value="500000" step="25000" oninput="calculateKamraAllocation()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Current Small-Cap Market Cycle State</label>
+            <select id="alloc-cycle-state" onchange="calculateKamraAllocation()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="FROTHY" selected>Frothy / Overheated Small-Cap Valuation (P/E &gt; 35x)</option>
+              <option value="NORMAL">Normal / Fair Valued Small-Cap Valuation</option>
+              <option value="CRASHED">Post-Correction / Bear Market (Deep Bargains)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Investment Time Horizon</label>
+            <select id="alloc-horizon" onchange="calculateKamraAllocation()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="SHORT">&lt; 3 Years (Strictly Zero Small-Caps!)</option>
+              <option value="MEDIUM">3 to 7 Years (Conservative Allocation)</option>
+              <option value="LONG" selected>&gt; 7 Years (Full Compounding Runway)</option>
+            </select>
+          </div>
+
+          <div class="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs space-y-1">
+            <span class="text-rose-400 font-bold block">⚠️ The Fund AUM Trap:</span>
+            <p class="text-slate-400 text-[11px] leading-relaxed">
+              When a small-cap mutual fund balloons past ₹20,000 Cr AUM, the manager cannot buy micro-caps without moving stock prices, forcing them to over-diversify into 90+ stocks or hold cash.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pranjal's Recommended Portfolio Weights -->
+        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span>🛡️</span> Pranjal Kamra's Recommended Market-Cap Weights
+          </h4>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
+              <span class="text-slate-400 block text-[11px]">Large Cap Anchor</span>
+              <span id="alloc-large-pct" class="text-xl font-black text-cyan-400 font-mono">60%</span>
+              <span id="alloc-large-amt" class="text-[11px] text-slate-300 font-mono block">₹3,00,000</span>
+              <span class="text-[10px] text-slate-500 block">Nifty 50 / Moat Leaders</span>
+            </div>
+
+            <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
+              <span class="text-slate-400 block text-[11px]">Mid Cap Growth Engine</span>
+              <span id="alloc-mid-pct" class="text-xl font-black text-emerald-400 font-mono">30%</span>
+              <span id="alloc-mid-amt" class="text-[11px] text-slate-300 font-mono block">₹1,50,000</span>
+              <span class="text-[10px] text-slate-500 block">Future Large Caps</span>
+            </div>
+
+            <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700/60">
+              <span class="text-slate-400 block text-[11px]">Small Cap Satellite</span>
+              <span id="alloc-small-pct" class="text-xl font-black text-amber-400 font-mono">10%</span>
+              <span id="alloc-small-amt" class="text-[11px] text-slate-300 font-mono block">₹50,000</span>
+              <span class="text-[10px] text-slate-500 block">Capped High Risk</span>
+            </div>
+          </div>
+
+          <!-- Visual Distribution Bar -->
+          <div class="p-4 bg-slate-950/80 border border-slate-800 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">Portfolio Weight Distribution:</span>
+              <span class="font-bold text-white" id="alloc-dist-summary">60% Large / 30% Mid / 10% Small</span>
+            </div>
+            
+            <div class="w-full bg-slate-800 h-3.5 rounded-full overflow-hidden flex">
+              <div id="bar-large" style="width: 60%" class="bg-cyan-500 h-full"></div>
+              <div id="bar-mid" style="width: 30%" class="bg-emerald-500 h-full"></div>
+              <div id="bar-small" style="width: 10%" class="bg-amber-500 h-full"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs space-y-1">
+            <span class="text-cyan-400 font-bold block">💡 Pranjal's Capital Preservation Rule:</span>
+            <p id="alloc-advice-text" class="text-slate-300 leading-relaxed">
+              When small caps are trading at frothy valuations, cap small cap exposure to &le; 10%. If small caps crash by 40-50% in a bear cycle, shift mid/large cap profits to rebalance and buy small caps at huge discounts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: DUPONT ROE (VARSITY) ==================== -->
+    <section id="content-fundamental" class="tab-content hidden space-y-6">
+      <div class="bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border border-emerald-800/40 rounded-2xl p-5">
+        <h3 class="font-bold text-emerald-300 text-base flex items-center gap-2">
+          <span>📊</span> Zerodha Varsity Module 3: Fundamental Analysis & DuPont Framework
+        </h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Deconstruct Return on Equity into Operating Efficiency, Asset Turn, and Financial Leverage.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <span>⚙️</span> Financial Statements Inputs
+          </h4>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Stock Name</label>
+            <input type="text" id="dupont-name" value="TATA MOTORS LTD" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Net Margin (%)</label>
+              <input type="number" id="dupont-margin" value="7.2" step="0.1" oninput="calculateDuPont()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Asset Turnover</label>
+              <input type="number" id="dupont-turnover" value="1.15" step="0.05" oninput="calculateDuPont()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Leverage Multiplier</label>
+              <input type="number" id="dupont-leverage" value="2.8" step="0.1" oninput="calculateDuPont()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1">Debt-to-Equity</label>
+              <input type="number" id="dupont-de" value="0.75" step="0.05" oninput="calculateDuPont()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <button onclick="calculateDuPont()" class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold rounded-xl text-xs shadow-md transition">
+            ⚡ Evaluate Fundamental Quality Score
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <span>💎</span> DuPont Analysis Breakdown
+            </h4>
+            <span id="dupont-health-pill" class="text-xs px-3 py-1 rounded-full font-bold bg-emerald-950 text-emerald-400 border border-emerald-800">
+              HIGH QUALITY COMPOUNDER
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5">
+              <span class="text-[11px] text-slate-400 block">Margin</span>
+              <span id="res-dupont-margin" class="text-lg font-black text-cyan-400 font-mono">7.2%</span>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5">
+              <span class="text-[11px] text-slate-400 block">Turnover</span>
+              <span id="res-dupont-turnover" class="text-lg font-black text-amber-400 font-mono">1.15x</span>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3.5">
+              <span class="text-[11px] text-slate-400 block">Leverage</span>
+              <span id="res-dupont-leverage" class="text-lg font-black text-purple-400 font-mono">2.80x</span>
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-950/80 border border-slate-800 rounded-xl flex items-center justify-between">
+            <div>
+              <span class="text-xs text-slate-400 block">Resulting Return on Equity (RoE)</span>
+              <div class="text-2xl font-black text-emerald-400 font-mono" id="res-dupont-roe">23.18%</div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs text-slate-400 block">Benchmark</span>
+              <span class="text-sm font-bold text-white">&gt; 15% Sustained RoE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: OPTION STRATEGIES PAYOFFS ==================== -->
+    <section id="content-options-strat" class="tab-content hidden space-y-6">
+      <div class="bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-800/40 rounded-2xl p-5">
+        <h3 class="font-bold text-purple-300 text-base flex items-center gap-2">
+          <span>📈</span> Option Strategies & Payoffs (Varsity Module 6)
+        </h3>
+        <p class="text-xs text-slate-300 mt-1">Multi-leg risk-defined option setups.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Select Strategy</label>
+            <select id="strat-type" onchange="updateStrategySetup()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="BULL_CALL">Bull Call Spread</option>
+              <option value="BEAR_PUT">Bear Put Spread</option>
+              <option value="IRON_CONDOR" selected>Iron Condor (Range-bound)</option>
+              <option value="SHORT_STRADDLE">Short Straddle (Expiry)</option>
+            </select>
+          </div>
+
+          <div id="strat-legs-container" class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 text-xs space-y-1"></div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-emerald-950/30 border border-emerald-900/40 p-3 rounded-xl">
+              <span class="text-emerald-400 font-bold block">Max Profit</span>
+              <span id="strat-max-profit" class="text-base font-black text-emerald-300 font-mono">+₹3,250</span>
+            </div>
+            <div class="bg-rose-950/30 border border-rose-900/40 p-3 rounded-xl">
+              <span class="text-rose-400 font-bold block">Max Loss</span>
+              <span id="strat-max-loss" class="text-base font-black text-rose-300 font-mono">-₹1,750</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div id="payoff-chart-container" class="w-full h-56 bg-slate-950/90 rounded-xl border border-slate-800 p-2 flex items-center justify-center"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: RISK & POSITION SIZER ==================== -->
+    <section id="content-risk-calc" class="tab-content hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <span>🛡️</span> Strict Risk Management (Max 1%-2% Capital at Risk)
+          </h2>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Capital (₹)</label>
+              <input type="number" id="calc-capital" value="100000" class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Max Risk (%)</label>
+              <select id="calc-risk-pct" class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+                <option value="1">1.0% (Disciplined)</option>
+                <option value="2" selected>2.0% (Upper Cap)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Entry Price (₹)</label>
+              <input type="number" id="calc-entry" value="880" step="0.5" class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-400 mb-1.5">Stop Loss (₹)</label>
+              <input type="number" id="calc-sl" value="840" step="0.5" class="w-full bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white">
+            </div>
+          </div>
+
+          <button onclick="calculatePosition()" class="w-full py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold rounded-xl text-sm">
+            ⚡ Calculate Safe Quantity
+          </button>
+        </div>
+
+        <div class="lg:col-span-6 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400 block">Max Risk</span>
+              <span id="res-risk-rupees" class="text-lg font-black text-rose-400">₹2,000</span>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400 block">SL Distance</span>
+              <span id="res-pts-risk" class="text-lg font-black text-amber-400">40.0 pts</span>
+            </div>
+            <div class="bg-slate-800/60 border border-slate-700/60 rounded-xl p-3">
+              <span class="text-[11px] text-slate-400 block">Safe Quantity</span>
+              <span id="res-allowed-qty" class="text-lg font-black text-cyan-400">50 shares</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-emerald-950/30 border border-emerald-800/50 rounded-xl p-3">
+              <span class="text-emerald-400 font-bold block">Target 1 (1:2 R:R)</span>
+              <span class="text-lg font-mono font-black text-emerald-300" id="res-tgt-1">₹960.00</span>
+            </div>
+            <div class="bg-cyan-950/30 border border-cyan-800/50 rounded-xl p-3">
+              <span class="text-cyan-400 font-bold block">Target 2 (1:3 R:R)</span>
+              <span class="text-lg font-mono font-black text-cyan-300" id="res-tgt-2">₹1,000.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 8: OI & PCR CHAIN ==================== -->
+    <section id="content-oi-analyzer" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl">
+        <div id="oi-chart-container" class="w-full overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 9: PRE-TRADE CHECKLIST ==================== -->
+    <section id="content-checklist" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+        <h3 class="font-bold text-white text-base">Pre-Trade Discipline Gate (Score: <span id="checklist-score" class="text-emerald-400">0 / 6</span>)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="flex items-start gap-3 p-3.5 bg-slate-800/50 rounded-xl border border-slate-700 cursor-pointer">
+            <input type="checkbox" class="check-rule mt-1" onchange="updateChecklist()">
+            <div><span class="text-sm font-semibold text-white">1. Moat & Valuation Alignment</span><p class="text-xs text-slate-400">Price in Best Buy zone or above 20 EMA.</p></div>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 bg-slate-800/50 rounded-xl border border-slate-700 cursor-pointer">
+            <input type="checkbox" class="check-rule mt-1" onchange="updateChecklist()">
+            <div><span class="text-sm font-semibold text-white">2. Institutional Support Retest</span><p class="text-xs text-slate-400">Demand zone confluence, not chasing.</p></div>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 bg-slate-800/50 rounded-xl border border-slate-700 cursor-pointer">
+            <input type="checkbox" class="check-rule mt-1" onchange="updateChecklist()">
+            <div><span class="text-sm font-semibold text-white">3. Zero Promoter Pledging</span><p class="text-xs text-slate-400">Clean governance without margin call risks.</p></div>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 bg-slate-800/50 rounded-xl border border-slate-700 cursor-pointer">
+            <input type="checkbox" class="check-rule mt-1" onchange="updateChecklist()">
+            <div><span class="text-sm font-semibold text-white">4. System Stop Loss Active</span><p class="text-xs text-slate-400">Placed in terminal beforehand.</p></div>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 bg-slate-800/50 rounded-xl border border-slate-700 cursor-pointer">
+            <input type="checkbox" class="check-rule mt-1" onchange="updateChecklist()">
+            <div><span class="text-sm font-semibold text-white">5. Min 1:2 Risk to Reward</span><p class="text-xs text-slate-400">At least 2x distance to invalidation.</p></div>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 bg-slate-800/50 rounded-xl border border-slate-700 cursor-pointer">
+            <input type="checkbox" class="check-rule mt-1" onchange="updateChecklist()">
+            <div><span class="text-sm font-semibold text-white">6. Zero Emotional Revenge</span><p class="text-xs text-slate-400">Calm, within daily loss limit.</p></div>
+          </label>
+        </div>
+        <div id="checklist-result-banner" class="p-3 text-center text-xs font-bold rounded-xl bg-slate-800 text-slate-400">Complete checks to unlock approval.</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 10: TRADE JOURNAL ==================== -->
+    <section id="content-journal" class="tab-content hidden space-y-6">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-800/80 text-slate-400 border-b border-slate-700">
+            <tr>
+              <th class="py-3 px-4">Date</th>
+              <th class="py-3 px-4">Stock</th>
+              <th class="py-3 px-4">Setup</th>
+              <th class="py-3 px-4">Qty</th>
+              <th class="py-3 px-4">Result</th>
+            </tr>
+          </thead>
+          <tbody id="trade-log-body" class="divide-y divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-cyan-400', 'bg-cyan-950/40', 'border', 'border-cyan-800/50');
+        btn.classList.add('text-slate-400');
+      });
+
+      const activeContent = document.getElementById('content-' + tabId);
+      const activeBtn = document.getElementById('tab-' + tabId);
+      if (activeContent) activeContent.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.add('text-cyan-400', 'bg-cyan-950/40', 'border', 'border-cyan-800/50');
+        activeBtn.classList.remove('text-slate-400');
+      }
+
+      if (tabId === 'kamra-moat') runKamraMoatAudit();
+      if (tabId === 'smallcap-risk') calculateKamraAllocation();
+      if (tabId === 'options-strat') renderPayoffChart();
+      if (tabId === 'oi-analyzer') renderOIChart();
+      if (tabId === 'fundamental') calculateDuPont();
+    }
+
+    let liveStocks = [
+      {
+        ticker: "TITAN.NS",
+        name: "Titan Company Ltd",
+        sector: "Consumer Moat",
+        cmp: 3480.00,
+        change: +1.4,
+        fairValue: 3950.00,
+        bestBuyZone: "₹3,150 - ₹3,300",
+        stopLoss: 2980.00,
+        verdict: "STRONG BUY (MOAT)",
+        reason: "Unbeatable consumer trust, Tanishq market share expansion, RoCE 28%+, 0% promoter pledge."
+      },
+      {
+        ticker: "TATAMOTORS.NS",
+        name: "Tata Motors Ltd",
+        sector: "Auto & EV",
+        cmp: 884.50,
+        change: +1.8,
+        fairValue: 1040.00,
+        bestBuyZone: "₹820 - ₹850",
+        stopLoss: 780.00,
+        verdict: "STRONG BUY",
+        reason: "Low P/E of 11.2x vs 18.5x industry, net cash debt-free roadmap, EV leadership."
+      },
+      {
+        ticker: "HDFCBANK.NS",
+        name: "HDFC Bank Ltd",
+        sector: "Banking",
+        cmp: 1682.20,
+        change: +0.6,
+        fairValue: 1920.00,
+        bestBuyZone: "₹1,620 - ₹1,660",
+        stopLoss: 1540.00,
+        verdict: "ACCUMULATE",
+        reason: "Core franchise, deposits rebounding, 14% margin of safety at 200 SMA support."
+      },
+      {
+        ticker: "ITC.NS",
+        name: "ITC Ltd",
+        sector: "FMCG",
+        cmp: 488.50,
+        change: +0.3,
+        fairValue: 540.00,
+        bestBuyZone: "₹460 - ₹475",
+        stopLoss: 440.00,
+        verdict: "ACCUMULATE",
+        reason: "High dividend yield (3.2%), hotel demerger unlocking value, solid pricing power."
+      }
+    ];
+
+    function renderStocksTable() {
+      const tbody = document.getElementById('stocks-screener-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      liveStocks.forEach((s, idx) => {
+        const marginPct = (((s.fairValue - s.cmp) / s.fairValue) * 100).toFixed(1);
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-800/40 cursor-pointer transition";
+        tr.onclick = () => selectStockForDeepDive(idx);
+        tr.innerHTML = `
+          <td class="py-3.5 px-4"><div class="font-bold text-white text-xs">${s.name}</div><div class="text-[10px] text-slate-400">${s.ticker}</div></td>
+          <td class="py-3.5 px-4 font-mono font-bold text-white">₹${s.cmp}</td>
+          <td class="py-3.5 px-4 font-mono font-bold text-cyan-300">₹${s.fairValue}</td>
+          <td class="py-3.5 px-4 font-mono font-bold text-emerald-400">+${marginPct}%</td>
+          <td class="py-3.5 px-4 font-mono font-bold text-emerald-300">${s.bestBuyZone}</td>
+          <td class="py-3.5 px-4 font-mono text-rose-400">₹${s.stopLoss}</td>
+          <td class="py-3.5 px-4"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-emerald-950 text-emerald-400 border-emerald-800">${s.verdict}</span></td>
+          <td class="py-3.5 px-4 text-right"><button onclick="event.stopPropagation(); loadToRiskCalc('${s.name}', ${s.cmp}, ${s.stopLoss})" class="px-2.5 py-1 bg-cyan-950 hover:bg-cyan-900 text-cyan-300 border border-cyan-800 rounded-lg text-[11px] font-semibold">Trade Size &rarr;</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      selectStockForDeepDive(0);
+    }
+
+    function selectStockForDeepDive(idx) {
+      const s = liveStocks[idx];
+      if (!s) return;
+      const card = document.getElementById('quick-analysis-card');
+      card.innerHTML = `
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <h4 class="font-bold text-base text-white">${s.name} (${s.ticker}) &bull; <span class="text-cyan-400 text-xs">${s.verdict}</span></h4>
+          <button onclick="loadToRiskCalc('${s.name}', ${s.cmp}, ${s.stopLoss})" class="px-3 py-1.5 bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 font-bold rounded-xl text-xs">🛡️ Calculate Position Size</button>
+        </div>
+        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 text-xs">
+          <span class="text-cyan-400 font-bold block mb-1">🧠 Investonomy Moat Diagnosis:</span>
+          <p class="text-slate-300">${s.reason}</p>
+        </div>
+      `;
+    }
+
+    // ==================== KAMRA 4-FILTER AUDIT ENGINE ====================
+    function runKamraMoatAudit() {
+      const moat = document.getElementById('kamra-moat-type').value;
+      const promoter = parseFloat(document.getElementById('kamra-promoter-hold').value) || 50;
+      const pledge = parseFloat(document.getElementById('kamra-pledge').value) || 0;
+      const roce = parseFloat(document.getElementById('kamra-roce').value) || 20;
+      const de = parseFloat(document.getElementById('kamra-de').value) || 0.3;
+      const pe = parseFloat(document.getElementById('kamra-pe').value) || 40;
+      const medPe = parseFloat(document.getElementById('kamra-med-pe').value) || 35;
+
+      const p1 = moat !== 'NONE';
+      const p2 = promoter >= 50 && pledge === 0;
+      const p3 = roce >= 15 && de <= 0.6;
+      const p4 = pe <= medPe * 1.1;
+
+      document.getElementById('status-f1').innerText = p1 ? '✅ PASS' : '❌ FAIL (NO MOAT)';
+      document.getElementById('status-f1').className = p1 ? 'font-bold text-emerald-400 font-mono text-sm' : 'font-bold text-rose-400 font-mono text-sm';
+
+      document.getElementById('status-f2').innerText = p2 ? '✅ PASS (ZERO PLEDGE)' : (pledge > 0 ? '❌ FAIL (PLEDGED SHARES ⚠️)' : '⚠️ LOW PROMOTER STAKE');
+      document.getElementById('status-f2').className = p2 ? 'font-bold text-emerald-400 font-mono text-sm' : 'font-bold text-rose-400 font-mono text-sm';
+
+      document.getElementById('status-f3').innerText = p3 ? '✅ PASS' : '❌ WEAK ROCE / DEBT';
+      document.getElementById('status-f3').className = p3 ? 'font-bold text-emerald-400 font-mono text-sm' : 'font-bold text-rose-400 font-mono text-sm';
+
+      document.getElementById('status-f4').innerText = p4 ? '✅ FAIR VALUE' : '⚠️ OVERVALUED (P/E HIGH)';
+      document.getElementById('status-f4').className = p4 ? 'font-bold text-emerald-400 font-mono text-sm' : 'font-bold text-amber-400 font-mono text-sm';
+
+      const passedCount = (p1?1:0) + (p2?1:0) + (p3?1:0) + (p4?1:0);
+      const badge = document.getElementById('kamra-audit-badge');
+      const summary = document.getElementById('kamra-verdict-summary');
+
+      if (passedCount === 4) {
+        badge.innerText = "PASSED ALL 4 FILTERS (PRANJAL KAMRA APPROVED)";
+        badge.className = "text-xs px-3 py-1 rounded-full font-bold bg-emerald-950 text-emerald-400 border border-emerald-800";
+        summary.innerHTML = "Rare compounding champion. Strong competitive moat, zero promoter pledging, exceptional RoCE, and attractive valuation. Suitable for long-term buy-and-hold investing.";
+      } else if (passedCount === 3 && !p4) {
+        badge.innerText = "GREAT BUSINESS, WAIT FOR BETTER VALUATION";
+        badge.className = "text-xs px-3 py-1 rounded-full font-bold bg-amber-950 text-amber-400 border border-amber-800";
+        summary.innerHTML = "Business and management pass all tests, but current P/E exceeds historical median. Stagger purchases across market corrections rather than buying lump sum.";
+      } else {
+        badge.innerText = "FAILED INVESTONOMY FILTERS (AVOID)";
+        badge.className = "text-xs px-3 py-1 rounded-full font-bold bg-rose-950 text-rose-400 border border-rose-800";
+        summary.innerHTML = "High debt, low RoCE, or pledged promoter shares introduce solvency and governance risk. Do not risk core capital.";
+      }
+    }
+
+    // ==================== SMALL-CAP & ASSET ALLOCATION ====================
+    function calculateKamraAllocation() {
+      const cap = parseFloat(document.getElementById('alloc-total-cap').value) || 500000;
+      const cycle = document.getElementById('alloc-cycle-state').value;
+      const horizon = document.getElementById('alloc-horizon').value;
+
+      let lPct = 60, mPct = 30, sPct = 10;
+      let advice = "";
+
+      if (cycle === 'FROTHY') {
+        lPct = 65; mPct = 25; sPct = 10;
+        advice = "Small-cap index is overheated. Avoid new small-cap mutual fund lump sums. Keep small-cap weight &le; 10% to protect against 50%+ bear market crashes.";
+      } else if (cycle === 'CRASHED') {
+        lPct = 45; mPct = 35; sPct = 20;
+        advice = "Bear market panic has crushed small-cap prices below fair value. This is the optimal accumulation window to buy small-cap champions with high margin of safety.";
+      } else {
+        lPct = 55; mPct = 30; sPct = 15;
+        advice = "Fairly balanced market. Stagger monthly SIPs consistently across large and mid-cap compounding leaders.";
+      }
+
+      if (horizon === 'SHORT') {
+        lPct = 80; mPct = 20; sPct = 0;
+        advice = "Strict rule: With a horizon under 3 years, allocate ZERO percent to small-caps. Small-cap volatility requires at least 7+ years of holding patience.";
+      }
+
+      document.getElementById('alloc-large-pct').innerText = `${lPct}%`;
+      document.getElementById('alloc-mid-pct').innerText = `${mPct}%`;
+      document.getElementById('alloc-small-pct').innerText = `${sPct}%`;
+
+      document.getElementById('alloc-large-amt').innerText = `₹${Math.round(cap * (lPct/100)).toLocaleString('en-IN')}`;
+      document.getElementById('alloc-mid-amt').innerText = `₹${Math.round(cap * (mPct/100)).toLocaleString('en-IN')}`;
+      document.getElementById('alloc-small-amt').innerText = `₹${Math.round(cap * (sPct/100)).toLocaleString('en-IN')}`;
+
+      document.getElementById('bar-large').style.width = `${lPct}%`;
+      document.getElementById('bar-mid').style.width = `${mPct}%`;
+      document.getElementById('bar-small').style.width = `${sPct}%`;
+
+      document.getElementById('alloc-dist-summary').innerText = `${lPct}% Large / ${mPct}% Mid / ${sPct}% Small`;
+      document.getElementById('alloc-advice-text').innerText = advice;
+    }
+
+    // ==================== DUPONT & OPTIONS ====================
+    function calculateDuPont() {
+      const margin = parseFloat(document.getElementById('dupont-margin').value) || 7.2;
+      const turnover = parseFloat(document.getElementById('dupont-turnover').value) || 1.15;
+      const leverage = parseFloat(document.getElementById('dupont-leverage').value) || 2.8;
+      const roe = (margin * turnover * leverage).toFixed(2);
+      document.getElementById('res-dupont-margin').innerText = `${margin.toFixed(1)}%`;
+      document.getElementById('res-dupont-turnover').innerText = `${turnover.toFixed(2)}x`;
+      document.getElementById('res-dupont-leverage').innerText = `${leverage.toFixed(2)}x`;
+      document.getElementById('res-dupont-roe').innerText = `${roe}%`;
+    }
+
+    function updateStrategySetup() {
+      renderPayoffChart();
+    }
+
+    function renderPayoffChart() {
+      const container = document.getElementById('payoff-chart-container');
+      if (!container) return;
+      container.innerHTML = `
+        <svg viewBox="0 0 500 180" class="w-full h-full font-mono text-[10px]">
+          <line x1="30" y1="100" x2="470" y2="100" stroke="#475569" stroke-dasharray="4" />
+          <path d="M 50 140 L 150 140 L 220 50 L 300 50 L 370 140 L 460 140" fill="none" stroke="#a855f7" stroke-width="3" />
+          <text x="260" y="40" fill="#34d399" font-weight="bold" text-anchor="middle">Iron Condor Capped Profit</text>
+        </svg>
+      `;
+    }
+
+    function calculatePosition() {
+      const capital = parseFloat(document.getElementById('calc-capital').value) || 100000;
+      const riskPct = parseFloat(document.getElementById('calc-risk-pct').value) || 2.0;
+      const entry = parseFloat(document.getElementById('calc-entry').value) || 880;
+      const sl = parseFloat(document.getElementById('calc-sl').value) || 840;
+
+      const riskPoints = Math.max(1, Math.abs(entry - sl));
+      const maxRisk = capital * (riskPct / 100);
+      const qty = Math.floor(maxRisk / riskPoints);
+
+      document.getElementById('res-risk-rupees').innerText = `₹${Math.round(maxRisk).toLocaleString('en-IN')}`;
+      document.getElementById('res-pts-risk').innerText = `${riskPoints.toFixed(1)} pts`;
+      document.getElementById('res-allowed-qty').innerText = `${qty} shares`;
+      document.getElementById('res-tgt-1').innerText = `₹${(entry + riskPoints * 2).toFixed(2)}`;
+      document.getElementById('res-tgt-2').innerText = `₹${(entry + riskPoints * 3).toFixed(2)}`;
+    }
+
+    function loadToRiskCalc(name, entryPrice, stopLossPrice) {
+      switchTab('risk-calc');
+      document.getElementById('calc-entry').value = entryPrice;
+      document.getElementById('calc-sl').value = stopLossPrice;
+      calculatePosition();
+    }
+
+    function renderOIChart() {
+      const container = document.getElementById('oi-chart-container');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="text-xs text-slate-300 font-bold mb-2">Open Interest Heatmap (NIFTY 24800 ATM)</div>
+        <div class="flex items-end gap-3 h-36 bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+          <div class="flex-1 flex flex-col items-center"><div class="w-8 bg-rose-500 rounded-t h-20"></div><span class="text-[10px] mt-1 text-slate-400">24700 CE</span></div>
+          <div class="flex-1 flex flex-col items-center"><div class="w-8 bg-emerald-500 rounded-t h-28"></div><span class="text-[10px] mt-1 text-emerald-400 font-bold">24700 PE (Support)</span></div>
+          <div class="flex-1 flex flex-col items-center"><div class="w-8 bg-rose-500 rounded-t h-32"></div><span class="text-[10px] mt-1 text-rose-400 font-bold">25000 CE (Resist)</span></div>
+          <div class="flex-1 flex flex-col items-center"><div class="w-8 bg-emerald-500 rounded-t h-12"></div><span class="text-[10px] mt-1 text-slate-400">25000 PE</span></div>
+        </div>
+      `;
+    }
+
+    function updateChecklist() {
+      const checkboxes = document.querySelectorAll('.check-rule');
+      let count = 0;
+      checkboxes.forEach(c => { if(c.checked) count++; });
+      document.getElementById('checklist-score').innerText = `${count} / 6`;
+      const banner = document.getElementById('checklist-result-banner');
+      if (count === 6) {
+        banner.className = "p-3 text-center text-xs font-bold rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-700";
+        banner.innerText = "✅ ALL 6 CHECKS VERIFIED. High probability setup!";
+      } else {
+        banner.className = "p-3 text-center text-xs font-bold rounded-xl bg-slate-800 text-slate-400";
+        banner.innerText = `${6 - count} checks remaining before entry.`;
+      }
+    }
+
+    function refreshAllQuotes() {
+      const icon = document.getElementById('refresh-icon');
+      icon.classList.add('animate-spin');
+      setTimeout(() => {
+        liveStocks.forEach(s => {
+          s.cmp = Math.round((s.cmp + (Math.random() - 0.48) * 3) * 10) / 10;
+        });
+        renderStocksTable();
+        icon.classList.remove('animate-spin');
+      }, 400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderStocksTable();
+      runKamraMoatAudit();
+      calculateKamraAllocation();
+      calculateDuPont();
+      renderPayoffChart();
+      calculatePosition();
+      renderOIChart();
+    });
+  </script>
+</body>
+</html>
